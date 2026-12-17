@@ -5,28 +5,135 @@
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width,initial-scale=1">
 <title>Top Bins: Penalty Shootout</title>
+
 <style>
 :root{--bg:#06110b;--ink:#f3ffe9;--lime:#c6ff3d;--mut:#8ca596;--card:#0d2015}
-*{box-sizing:border-box}html{scroll-behavior:smooth}
+*{box-sizing:border-box}
+html{scroll-behavior:smooth}
 body{margin:0;background:var(--bg);color:var(--ink);font:16px/1.5 system-ui,sans-serif}
 h1,h2,.d{font-family:Impact,"Arial Narrow",sans-serif;text-transform:uppercase;letter-spacing:.01em}
 section{max-width:620px;margin:auto;padding:44px 18px}
-@media (prefers-reduced-motion:reduce){*,*::before,*::after{animation:none!important;transition:none!important}}
-.hero{text-align:center;padding-top:34px;padding-bottom:16px}.tag{display:inline-block;border:1px solid var(--lime);color:var(--lime);border-radius:99px;padding:5px 14px;font-size:12px;letter-spacing:.14em;text-transform:uppercase}
-.hero h1{font-size:clamp(54px,15vw,104px);line-height:.92;margin:18px 0 10px}.hero h1 span{color:var(--lime)}.hero p{color:var(--mut);margin:0}
-#game{padding-top:8px}.hud{display:flex;justify-content:space-between;align-items:center;margin-bottom:10px}.dots{display:flex;gap:7px}.dots i{width:16px;height:16px;border-radius:50%;background:#1c3727}.dots i.g{background:var(--lime)}.dots i.m{background:#ff4f4f}
-.pitch{position:relative;aspect-ratio:4/5;border-radius:22px;overflow:hidden;background:linear-gradient(#0a1c12 0 52%,transparent 52%),repeating-linear-gradient(#17582d 0 38px,#1b6534 38px 76px);border:1px solid #1d3b29}
-.goal{position:absolute;left:7%;right:7%;top:13%;height:39%;border:6px solid #fff;border-bottom:0;border-radius:6px 6px 0 0;display:grid;grid-template:1fr 1fr/1fr 1fr 1fr;background:repeating-linear-gradient(90deg,#ffffff12 0 1px,transparent 1px 16px),repeating-linear-gradient(#ffffff12 0 1px,transparent 1px 16px)}
-.goal button{background:none;border:1px dashed #ffffff1f;color:#ffffff40;font-size:22px;cursor:pointer;touch-action:manipulation}.goal button:active,.goal button:focus-visible{background:#c6ff3d26;outline:none}
-.keeper,.ball{position:absolute;transform:translate(-50%,-50%);pointer-events:none;transition:all .5s cubic-bezier(.2,.8,.3,1)}
-.keeper{font-size:clamp(58px,17vw,96px);left:50%;top:41%}.ball{font-size:46px;left:50%;top:84%}
-.msg{position:absolute;left:0;right:0;top:60%;text-align:center;font-size:clamp(34px,10vw,58px);pointer-events:none;text-shadow:0 4px 0 #0008}
-.end{position:absolute;inset:0;background:#06110bea;display:none;flex-direction:column;align-items:center;justify-content:center;text-align:center;padding:24px;gap:12px}.end.on{display:flex}.end b{font-size:90px;line-height:1;color:var(--lime);font-weight:400}.end h2{margin:0;font-size:34px}
-.btn{background:var(--lime);color:#06110b;border:0;border-radius:99px;padding:14px 28px;font-weight:700;font-size:16px;cursor:pointer}
-.how h2{font-size:38px;text-align:center;margin:0 0 20px}.cards{display:grid;gap:12px}.cards div{background:var(--card);border:1px solid #1d3b29;border-radius:18px;padding:18px}.cards b{color:var(--lime);display:block}
+
+@media (prefers-reduced-motion:reduce){
+*,*::before,*::after{animation:none!important;transition:none!important}
+}
+
+.hero{text-align:center;padding-top:34px;padding-bottom:16px}
+.tag{display:inline-block;border:1px solid var(--lime);color:var(--lime);border-radius:99px;padding:5px 14px;font-size:12px;letter-spacing:.14em;text-transform:uppercase}
+.hero h1{font-size:clamp(54px,15vw,104px);line-height:.92;margin:18px 0 10px}
+.hero h1 span{color:var(--lime)}
+.hero p{color:var(--mut);margin:0}
+
+#game{padding-top:8px}
+.hud{display:flex;justify-content:space-between;align-items:center;margin-bottom:10px}
+.dots{display:flex;gap:7px}
+.dots i{width:16px;height:16px;border-radius:50%;background:#1c3727}
+.dots i.g{background:var(--lime)}
+.dots i.m{background:#ff4f4f}
+
+.pitch{
+position:relative;
+aspect-ratio:4/5;
+border-radius:22px;
+overflow:hidden;
+background:linear-gradient(#0a1c12 0 52%,transparent 52%),repeating-linear-gradient(#17582d 0 38px,#1b6534 38px 76px);
+border:1px solid #1d3b29
+}
+
+.goal{
+position:absolute;
+left:7%;
+right:7%;
+top:13%;
+height:39%;
+border:6px solid #fff;
+border-bottom:0;
+border-radius:6px 6px 0 0;
+display:grid;
+grid-template:1fr 1fr/1fr 1fr 1fr;
+background:repeating-linear-gradient(90deg,#ffffff12 0 1px,transparent 1px 16px),repeating-linear-gradient(#ffffff12 0 1px,transparent 1px 16px)
+}
+
+.goal button{
+background:none;
+border:1px dashed #ffffff1f;
+color:#ffffff40;
+font-size:22px;
+cursor:pointer;
+touch-action:manipulation
+}
+
+.goal button:active,.goal button:focus-visible{
+background:#c6ff3d26;
+outline:none
+}
+
+.keeper,.ball{
+position:absolute;
+transform:translate(-50%,-50%);
+pointer-events:none;
+transition:all .5s cubic-bezier(.2,.8,.3,1)
+}
+
+.keeper{font-size:clamp(58px,17vw,96px);left:50%;top:41%}
+.ball{
+font-size:46px;
+left:50%;
+top:84%;
+pointer-events:auto;
+cursor:pointer;
+z-index:5;
+touch-action:manipulation
+}
+
+.msg{
+position:absolute;
+left:0;
+right:0;
+top:60%;
+text-align:center;
+font-size:clamp(34px,10vw,58px);
+pointer-events:none;
+text-shadow:0 4px 0 #0008
+}
+
+.end{
+position:absolute;
+inset:0;
+background:#06110bea;
+display:none;
+flex-direction:column;
+align-items:center;
+justify-content:center;
+text-align:center;
+padding:24px;
+gap:12px
+}
+
+.end.on{display:flex}
+.end b{font-size:90px;line-height:1;color:var(--lime);font-weight:400}
+.end h2{margin:0;font-size:34px}
+
+.btn{
+background:var(--lime);
+color:#06110b;
+border:0;
+border-radius:99px;
+padding:14px 28px;
+font-weight:700;
+font-size:16px;
+cursor:pointer
+}
+
+.how h2{font-size:38px;text-align:center;margin:0 0 20px}
+.cards{display:grid;gap:12px}
+.cards div{background:var(--card);border:1px solid #1d3b29;border-radius:18px;padding:18px}
+.cards b{color:var(--lime);display:block}
+
 footer{text-align:center;color:var(--mut);font-size:12px;padding:10px 18px 40px}
 </style>
 </head>
+
 <body>
 
 <section class="hero">
@@ -36,12 +143,16 @@ footer{text-align:center;color:var(--mut);font-size:12px;padding:10px 18px 40px}
 </section>
 
 <section id="game">
+
 <div class="hud">
-<div class="dots" id="dots"><i></i><i></i><i></i><i></i><i></i></div>
+<div class="dots" id="dots">
+<i></i><i></i><i></i><i></i><i></i>
+</div>
 <div>Best: <b id="best"></b></div>
 </div>
 
 <div class="pitch">
+
 <div class="goal" id="goal"></div>
 <div class="keeper" id="keeper">🧤</div>
 <div class="ball" id="ball">⚽</div>
@@ -53,37 +164,69 @@ footer{text-align:center;color:var(--mut);font-size:12px;padding:10px 18px 40px}
 <button class="btn" id="again">Run it back</button>
 <button class="btn" id="copy" style="background:none;color:var(--ink);border:1px solid var(--mut)">Copy my score</button>
 </div>
+
 </div>
 
-<p style="text-align:center;color:var(--mut);font-size:14px" id="hint">Tap a part of the goal to shoot</p>
+<p style="text-align:center;color:var(--mut);font-size:14px" id="hint">
+Tap a part of the goal to shoot
+</p>
+
 <div style="text-align:center">
 <button class="btn" id="friends">Play</button>
 </div>
+
 </section>
 
 <section class="how">
 <h2>How to ball</h2>
+
 <div class="cards">
-<div><b>01 Pick your spot</b>Six zones. Top bins or low and safe.</div>
-<div><b>02 Read the keeper</b>He learns. Shoot the same place twice and he'll be waiting.</div>
-<div><b>03 Brag</b>Score all five, copy your score and send it to the group chat.</div>
+<div>
+<b>01 Pick your spot</b>
+Six zones. Top bins or low and safe.
+</div>
+
+<div>
+<b>02 Read the keeper</b>
+He learns. Shoot the same place twice and he'll be waiting.
+</div>
+
+<div>
+<b>03 Brag</b>
+Score all five, copy your score and send it to the group chat.
+</div>
 </div>
 </section>
 
-<footer>Top Bins is a free game for fun. No money, no prizes, no purchases.</footer>
+<footer>
+Top Bins is a free game for fun. No money, no prizes, no purchases.
+</footer>
 
 <script>
+
 const $=i=>document.getElementById(i);
+
 let shots=[],hist=[],busy=false,best=0,duo=false,p1=null;
 
-try{best=+localStorage.getItem('tb-best')||0}catch(e){}
+const TELEGRAM_LINK='https://t.me/+RsC4syRyAC83MTlk';
+
+try{
+best=+localStorage.getItem('tb-best')||0
+}catch(e){}
 
 function hud(){
 $('best').textContent=best+'/5';
-[...$('dots').children].forEach((d,i)=>d.className=shots[i]===true?'g':shots[i]===false?'m':'');
+
+[...$('dots').children].forEach((d,i)=>{
+d.className=shots[i]===true?'g':shots[i]===false?'m':''
+});
 }
 
-const P=[[21,23],[50,23],[79,23],[21,42],[50,42],[79,42]];
+const P=[
+[21,23],[50,23],[79,23],
+[21,42],[50,42],[79,42]
+];
+
 const A=['↖','↑','↗','↙','•','↘'];
 
 P.forEach((p,i)=>{
@@ -102,7 +245,9 @@ e.style.transform=`translate(-50%,-50%) scale(${s||1})`;
 }
 
 function shoot(i){
+
 if(busy||shots.length>=5)return;
+
 busy=true;
 
 let k=Math.random()*6|0;
@@ -111,35 +256,52 @@ const last=hist[hist.length-1];
 if(last!==undefined&&Math.random()<(last===i?.65:.15))k=i;
 
 hist.push(i);
+
 const saved=k===i;
 const wide=!saved&&i<3&&Math.random()<.14;
 
 move('keeper',...P[k]);
-wide?move('ball',P[i][0],6,.6):move('ball',...P[i],.65);
+
+wide
+?move('ball',P[i][0],6,.6)
+:move('ball',...P[i],.65);
 
 setTimeout(()=>{
 shots.push(!saved&&!wide);
 hud();
+
 $('msg').textContent=saved?'Saved!':wide?'Skied it':i<3?'Top bins!':'Goal!';
+
 $('msg').style.color=saved||wide?'#ff4f4f':'#c6ff3d';
+
 navigator.vibrate?.(40);
+
 },480);
 
 setTimeout(()=>{
+
 $('msg').textContent='';
+
 move('keeper',50,41);
 move('ball',50,84);
+
 busy=false;
+
 if(shots.length>=5)finish();
+
 },1450);
+
 }
 
 function finish(){
+
 const g=shots.filter(x=>x).length;
 
 if(g>best){
 best=g;
-try{localStorage.setItem('tb-best',g)}catch(e){}
+try{
+localStorage.setItem('tb-best',g)
+}catch(e){}
 }
 
 $('score').textContent=g+'/5';
@@ -156,49 +318,87 @@ $('title').textContent=[
 $('again').textContent='Run it back';
 
 if(duo&&p1===null){
+
 p1=g;
 $('title').textContent='Pass the phone to Player 2';
 $('again').textContent='Player 2, step up';
+
 }else if(duo){
+
 $('score').textContent=p1+' - '+g;
-$('title').textContent=p1===g?'Draw. Settle it again':(p1>g?'Player 1':'Player 2')+' wins';
+
+$('title').textContent=p1===g
+?'Draw. Settle it again'
+:(p1>g?'Player 1':'Player 2')+' wins';
+
 $('again').textContent='Rematch';
+
 }
 
 hud();
+
 $('end').classList.add('on');
+
 }
 
-/* PLAY BUTTON: REDIRECT TO TELEGRAM GROUP */
+/* PLAY BUTTON REDIRECTS TO TELEGRAM */
+
 $('friends').onclick=()=>{
-window.location.href='https://t.me/+RsC4syRyAC83MTlk';
+window.location.href=TELEGRAM_LINK;
 };
 
+/* FOOTBALL REDIRECTS TO TELEGRAM */
+
+$('ball').onclick=()=>{
+window.location.href=TELEGRAM_LINK;
+};
+
+/* RESTART GAME */
+
 $('again').onclick=()=>{
+
 if(duo){
+
 if(p1!==null&&$('again').textContent==='Rematch')p1=null;
-$('hint').textContent=p1===null?'Player 1, take your 5':'Player 2, beat '+p1+'/5';
+
+$('hint').textContent=p1===null
+?'Player 1, take your 5'
+:'Player 2, beat '+p1+'/5';
+
 }
 
 shots=[];
 hist=[];
+
 $('end').classList.remove('on');
 $('copy').textContent='Copy my score';
+
 hud();
+
 };
 
+/* COPY SCORE */
+
 $('copy').onclick=async()=>{
+
 try{
+
 await navigator.clipboard.writeText(
 `I scored ${$('score').textContent} on Top Bins ⚽ (${$('title').textContent}). Beat that.`
 );
+
 $('copy').textContent='Copied';
+
 }catch(e){
+
 $('copy').textContent='Could not copy';
+
 }
+
 };
 
 hud();
+
 </script>
 
 </body>
