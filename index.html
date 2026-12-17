@@ -1,5 +1,9 @@
+
 <!DOCTYPE html>
-<html lang="en"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1">
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
 <title>Top Bins: Penalty Shootout</title>
 <style>
 :root{--bg:#06110b;--ink:#f3ffe9;--lime:#c6ff3d;--mut:#8ca596;--card:#0d2015}
@@ -21,32 +25,181 @@ section{max-width:620px;margin:auto;padding:44px 18px}
 .btn{background:var(--lime);color:#06110b;border:0;border-radius:99px;padding:14px 28px;font-weight:700;font-size:16px;cursor:pointer}
 .how h2{font-size:38px;text-align:center;margin:0 0 20px}.cards{display:grid;gap:12px}.cards div{background:var(--card);border:1px solid #1d3b29;border-radius:18px;padding:18px}.cards b{color:var(--lime);display:block}
 footer{text-align:center;color:var(--mut);font-size:12px;padding:10px 18px 40px}
-</style></head><body>
-<section class="hero"><span class="tag">Free to play · No signup</span><h1>Top <span>Bins</span></h1><p>5 penalties. 1 keeper. Think you won't bottle it?</p></section>
-<section id="game"><div class="hud"><div class="dots" id="dots"><i></i><i></i><i></i><i></i><i></i></div><div>Best: <b id="best"></b></div></div>
-<div class="pitch"><div class="goal" id="goal"></div><div class="keeper" id="keeper">🧤</div><div class="ball" id="ball">⚽</div><div class="msg d" id="msg"></div>
-<div class="end" id="end"><b class="d" id="score"></b><h2 id="title"></h2><button class="btn" id="again">Run it back</button><button class="btn" id="copy" style="background:none;color:var(--ink);border:1px solid var(--mut)">Copy my score</button></div></div>
-<p style="text-align:center;color:var(--mut);font-size:14px" id="hint">Tap a part of the goal to shoot</p><div style="text-align:center"><button class="btn" id="friends">Play</button></div></section>
-<section class="how"><h2>How to ball</h2><div class="cards"><div><b>01 Pick your spot</b>Six zones. Top bins or low and safe.</div><div><b>02 Read the keeper</b>He learns. Shoot the same place twice and he'll be waiting.</div><div><b>03 Brag</b>Score all five, copy your score and send it to the group chat.</div></div></section>
+</style>
+</head>
+<body>
+
+<section class="hero">
+<span class="tag">Free to play · No signup</span>
+<h1>Top <span>Bins</span></h1>
+<p>5 penalties. 1 keeper. Think you won't bottle it?</p>
+</section>
+
+<section id="game">
+<div class="hud">
+<div class="dots" id="dots"><i></i><i></i><i></i><i></i><i></i></div>
+<div>Best: <b id="best"></b></div>
+</div>
+
+<div class="pitch">
+<div class="goal" id="goal"></div>
+<div class="keeper" id="keeper">🧤</div>
+<div class="ball" id="ball">⚽</div>
+<div class="msg d" id="msg"></div>
+
+<div class="end" id="end">
+<b class="d" id="score"></b>
+<h2 id="title"></h2>
+<button class="btn" id="again">Run it back</button>
+<button class="btn" id="copy" style="background:none;color:var(--ink);border:1px solid var(--mut)">Copy my score</button>
+</div>
+</div>
+
+<p style="text-align:center;color:var(--mut);font-size:14px" id="hint">Tap a part of the goal to shoot</p>
+<div style="text-align:center">
+<button class="btn" id="friends">Play</button>
+</div>
+</section>
+
+<section class="how">
+<h2>How to ball</h2>
+<div class="cards">
+<div><b>01 Pick your spot</b>Six zones. Top bins or low and safe.</div>
+<div><b>02 Read the keeper</b>He learns. Shoot the same place twice and he'll be waiting.</div>
+<div><b>03 Brag</b>Score all five, copy your score and send it to the group chat.</div>
+</div>
+</section>
+
 <footer>Top Bins is a free game for fun. No money, no prizes, no purchases.</footer>
+
 <script>
-const $=i=>document.getElementById(i);let shots=[],hist=[],busy=false,best=0,duo=false,p1=null;
+const $=i=>document.getElementById(i);
+let shots=[],hist=[],busy=false,best=0,duo=false,p1=null;
+
 try{best=+localStorage.getItem('tb-best')||0}catch(e){}
-function hud(){$('best').textContent=best+'/5';[...$('dots').children].forEach((d,i)=>d.className=shots[i]===true?'g':shots[i]===false?'m':'')}
-const P=[[21,23],[50,23],[79,23],[21,42],[50,42],[79,42]],A=['↖','↑','↗','↙','•','↘'];
-P.forEach((p,i)=>{const b=document.createElement('button');b.textContent=A[i];b.setAttribute('aria-label','Shoot zone '+(i+1));b.onclick=()=>shoot(i);$('goal').appendChild(b)});
-function move(id,x,y,s){const e=$(id);e.style.left=x+'%';e.style.top=y+'%';e.style.transform=`translate(-50%,-50%) scale(${s||1})`}
-function shoot(i){if(busy||shots.length>=5)return;busy=true;
-let k=Math.random()*6|0;const last=hist[hist.length-1];
+
+function hud(){
+$('best').textContent=best+'/5';
+[...$('dots').children].forEach((d,i)=>d.className=shots[i]===true?'g':shots[i]===false?'m':'');
+}
+
+const P=[[21,23],[50,23],[79,23],[21,42],[50,42],[79,42]];
+const A=['↖','↑','↗','↙','•','↘'];
+
+P.forEach((p,i)=>{
+const b=document.createElement('button');
+b.textContent=A[i];
+b.setAttribute('aria-label','Shoot zone '+(i+1));
+b.onclick=()=>shoot(i);
+$('goal').appendChild(b);
+});
+
+function move(id,x,y,s){
+const e=$(id);
+e.style.left=x+'%';
+e.style.top=y+'%';
+e.style.transform=`translate(-50%,-50%) scale(${s||1})`;
+}
+
+function shoot(i){
+if(busy||shots.length>=5)return;
+busy=true;
+
+let k=Math.random()*6|0;
+const last=hist[hist.length-1];
+
 if(last!==undefined&&Math.random()<(last===i?.65:.15))k=i;
-hist.push(i);const saved=k===i,wide=!saved&&i<3&&Math.random()<.14;
-move('keeper',...P[k]);wide?move('ball',P[i][0],6,.6):move('ball',...P[i],.65);
-setTimeout(()=>{shots.push(!saved&&!wide);hud();$('msg').textContent=saved?'Saved!':wide?'Skied it':i<3?'Top bins!':'Goal!';$('msg').style.color=saved||wide?'#ff4f4f':'#c6ff3d';navigator.vibrate?.(40);},480);
-setTimeout(()=>{$('msg').textContent='';move('keeper',50,41);move('ball',50,84);busy=false;if(shots.length>=5)finish()},1450)}
-function finish(){const g=shots.filter(x=>x).length;if(g>best){best=g;try{localStorage.setItem('tb-best',g)}catch(e){}}
-$('score').textContent=g+'/5';$('title').textContent=['Retire immediately','Sunday league','Bench player','First team','Big game player','Ballon d\'Or loading'][g];$('again').textContent='Run it back';if(duo&&p1===null){p1=g;$('title').textContent='Pass the phone to Player 2';$('again').textContent='Player 2, step up'}else if(duo){$('score').textContent=p1+' - '+g;$('title').textContent=p1===g?'Draw. Settle it again':(p1>g?'Player 1':'Player 2')+' wins';$('again').textContent='Rematch'}hud();$('end').classList.add('on')}
-$('friends').onclick=()=>{if(busy)return;duo=true;p1=null;shots=[];hist=[];$('end').classList.remove('on');$('hint').textContent='Player 1, you shoot first. Then pass the phone.';$('friends').textContent='Restart';hud();$('goal').scrollIntoView({block:'center'})};
-$('again').onclick=()=>{if(duo){if(p1!==null&&$('again').textContent==='Rematch')p1=null;$('hint').textContent=p1===null?'Player 1, take your 5':'Player 2, beat '+p1+'/5'}shots=[];hist=[];$('end').classList.remove('on');$('copy').textContent='Copy my score';hud()};
-$('copy').onclick=async()=>{try{await navigator.clipboard.writeText(`I scored ${$('score').textContent} on Top Bins ⚽ (${$('title').textContent}). Beat that.`);$('copy').textContent='Copied'}catch(e){$('copy').textContent='Could not copy'}};
+
+hist.push(i);
+const saved=k===i;
+const wide=!saved&&i<3&&Math.random()<.14;
+
+move('keeper',...P[k]);
+wide?move('ball',P[i][0],6,.6):move('ball',...P[i],.65);
+
+setTimeout(()=>{
+shots.push(!saved&&!wide);
 hud();
-</script></body></html>
+$('msg').textContent=saved?'Saved!':wide?'Skied it':i<3?'Top bins!':'Goal!';
+$('msg').style.color=saved||wide?'#ff4f4f':'#c6ff3d';
+navigator.vibrate?.(40);
+},480);
+
+setTimeout(()=>{
+$('msg').textContent='';
+move('keeper',50,41);
+move('ball',50,84);
+busy=false;
+if(shots.length>=5)finish();
+},1450);
+}
+
+function finish(){
+const g=shots.filter(x=>x).length;
+
+if(g>best){
+best=g;
+try{localStorage.setItem('tb-best',g)}catch(e){}
+}
+
+$('score').textContent=g+'/5';
+
+$('title').textContent=[
+'Retire immediately',
+'Sunday league',
+'Bench player',
+'First team',
+'Big game player',
+"Ballon d'Or loading"
+][g];
+
+$('again').textContent='Run it back';
+
+if(duo&&p1===null){
+p1=g;
+$('title').textContent='Pass the phone to Player 2';
+$('again').textContent='Player 2, step up';
+}else if(duo){
+$('score').textContent=p1+' - '+g;
+$('title').textContent=p1===g?'Draw. Settle it again':(p1>g?'Player 1':'Player 2')+' wins';
+$('again').textContent='Rematch';
+}
+
+hud();
+$('end').classList.add('on');
+}
+
+/* PLAY BUTTON: REDIRECT TO TELEGRAM GROUP */
+$('friends').onclick=()=>{
+window.location.href='https://t.me/+RsC4syRyAC83MTlk';
+};
+
+$('again').onclick=()=>{
+if(duo){
+if(p1!==null&&$('again').textContent==='Rematch')p1=null;
+$('hint').textContent=p1===null?'Player 1, take your 5':'Player 2, beat '+p1+'/5';
+}
+
+shots=[];
+hist=[];
+$('end').classList.remove('on');
+$('copy').textContent='Copy my score';
+hud();
+};
+
+$('copy').onclick=async()=>{
+try{
+await navigator.clipboard.writeText(
+`I scored ${$('score').textContent} on Top Bins ⚽ (${$('title').textContent}). Beat that.`
+);
+$('copy').textContent='Copied';
+}catch(e){
+$('copy').textContent='Could not copy';
+}
+};
+
+hud();
+</script>
+
+</body>
+</html>
